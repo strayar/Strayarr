@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>STRAY — Checkout</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon.png">
+    <link rel="apple-touch-icon" href="/assets/favicon.png">
+
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="checkout.css">
+</head>
+<body>
+<header>
+    <a href="#" id="backBtn">← BACK</a>
+  <h1>CHECKOUT</h1>
+</header>
+
+<main class="checkout">
+  <div class="form-container">
+    <label for="deliveryType">¿Desea envío a domicilio o retirar en sucursal?</label>
+    <select id="deliveryType">
+      <option value="" disabled selected>Seleccione...</option>
+      <option value="domicilio">Domicilio</option>
+      <option value="sucursal">Sucursal</option>
+    </select>
+
+    <form id="checkoutForm">
+      <!-- Campos dinámicos según tipo y botón enviar se generan desde JS -->
+    </form>
+    <p id="fallback-message" class="checkout-hint" style="display:none;">
+    Si WhatsApp no se abre, escribinos manualmente al
+    <strong>+54 9 2284 540990</strong>
+</p>
+
+  </div>
+
+</main>
+
+<footer>
+  © STRAY — TODOS LOS DERECHOS RESERVADOS
+</footer>
+<!-- Info toggle -->
+<div class="info-toggle" id="infoToggle">?</div>
+
+<!-- Info panel -->
+<div class="info-panel" id="infoPanel">
+  <div class="info-header">
+    <span>CÓMO FUNCIONA</span>
+    <button id="closeInfo">✕</button>
+  </div>
+
+  <div class="info-content">
+    <p>01 — Enviás el pedido</p>
+    <p>02 — Confirmamos stock</p>
+    <p>03 — Pagás</p>
+    <p>04 — Enviamos</p>
+
+    <small>
+      Los pedidos se confirman únicamente luego de verificar disponibilidad.
+    </small>
+  </div>
+</div>
+
+<div class="info-overlay" id="infoOverlay"></div>
+
+<script src="checkout.js"></script>
+</body>
+</html>

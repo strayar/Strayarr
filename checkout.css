@@ -1,0 +1,234 @@
+/* ------------------- Base ------------------- */
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh; /* asegurar que ocupe toda la pantalla */
+  background: #000;
+  color: #fff;
+  font-family: 'Inter', sans-serif;
+}
+
+/* ------------------- Header ------------------- */
+header {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 20px 40px;
+  border-bottom: 1px solid #111;
+}
+
+header .back {
+  color: #aaa;
+  text-decoration: none;
+  font-size: 0.8rem;
+}
+
+header .back:hover {
+  color: #fff;
+}
+
+/* ------------------- Main ------------------- */
+main.checkout {
+  flex: 1; /* ocupa todo el espacio restante */
+  display: flex;
+  justify-content: center;
+  align-items: flex-start; /* formulario al inicio */
+  padding: 40px 20px;
+}
+
+.form-container {
+  width: 100%;
+  max-width: 600px;
+}
+
+label {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 0.9rem;
+}
+
+select, input {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 20px;
+  border: 1px solid #333;
+  background: #111;
+  color: #fff;
+  font-size: 0.9rem;
+}
+
+input::placeholder {
+  color: #777;
+}
+
+button#sendBtn {
+  padding: 12px 20px;
+  background: #fff;
+  color: #000;
+  border: none;
+  cursor: pointer;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  transition: transform 0.2s;
+}
+
+button#sendBtn:hover {
+  transform: scale(1.03);
+}
+.checkout-hint {
+  margin: 16px 0 12px;
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  color: #666;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+/* ------------------- Footer ------------------- */
+footer {
+  text-align: center;
+  padding: 20px 0;
+  border-top: 1px solid #111;
+}
+
+/* Mantener el color gris en todos los estados del link Back */
+#backBtn {
+  color: #aaa;
+  text-decoration: none;
+}
+
+#backBtn:hover {
+  color: #fff;
+}
+
+#backBtn:focus,
+#backBtn:active {
+  color: #aaa;
+  outline: none; /* quitar el borde de focus si aparece */
+}
+/* CTA WhatsApp */
+button.cta {
+  width: 100%;
+  margin-top: 20px;
+  padding: 14px 0;
+  background: #fff;
+  color: #000;
+  border: none;
+  font-size: 0.85rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+button.cta:hover {
+  background: #e5e5e5;
+  transform: scale(1.02);
+}
+
+button.cta:active {
+  transform: scale(0.98);
+}
+.cta.disabled {
+  opacity: 0.4;
+  pointer-events: none;
+}
+/* ---------- INFO PANEL ---------- */
+.info-toggle {
+  position: fixed;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  background: #111;
+  color: #fff;
+  width: 40px;
+  height: 40px;
+  border-radius: 6px 0 0 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 1.2rem;
+  z-index: 3000;
+  border: 1px solid #222;
+}
+
+.info-panel {
+  position: fixed;
+  right: -280px;
+  top: 0;
+  width: 280px;
+  height: 100%;
+  background: #0b0b0b;
+  color: #fff;
+  z-index: 4000;
+  transition: right 0.3s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.info-panel.active {
+  right: 0;
+}
+
+.info-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+  border-bottom: 1px solid #111;
+  font-size: 0.8rem;
+  letter-spacing: 0.15em;
+}
+
+.info-header button {
+  background: none;
+  border: none;
+  color: #aaa;
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+.info-content {
+  padding: 25px 20px;
+  font-size: 0.85rem;
+  line-height: 1.8;
+}
+
+.info-content p {
+  margin-bottom: 10px;
+}
+
+.info-content small {
+  display: block;
+  margin-top: 20px;
+  color: #777;
+  font-size: 0.7rem;
+}
+
+.info-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: 3500;
+  display: none;
+}
+
+.info-overlay.active {
+  display: block;
+}
+
+@media (max-width: 500px) {
+  footer {
+    padding: 30px 0;      /* menos aire vertical */
+    font-size: 0.6rem;    /* achica el texto */
+    letter-spacing: 0.15em;
+  }
+}
